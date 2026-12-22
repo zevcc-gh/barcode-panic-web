@@ -103,9 +103,15 @@ h1 b{display:inline-block;font:400 19.1rem/.8 Pop;transform:translate(.82rem,.84
 #combo:not(:empty){position:absolute;right:3.8rem;top:11.6rem;color:var(--sun);font-size:1.95rem;border-radius:1.22rem;background:var(--ink);padding:.6rem 1.45rem;transform:rotate(2deg);box-shadow:0 .33rem 0 #fb9132}
 .guide{position:absolute;bottom:3.49rem;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;flex-direction:column;gap:1.31rem}
 .instruction{display:flex;align-items:center;gap:1.2rem}
-#askHint{background:var(--sun);color:var(--ink);padding:.95rem 1.65rem;gap:.9rem;font-size:2.2rem;border:.32rem solid var(--ink);border-radius:1.65rem;box-shadow:0 .46rem 0 #112937}
-#askHint kbd{font:800 2.22rem Till;border:.22rem solid var(--ink);border-radius:.62rem;padding:0 .75rem;line-height:3rem}
-@media(pointer:coarse){#askHint{min-height:36px;min-width:48px;font-size:max(12px,2.85rem)}#askHint kbd{display:none}}
+#missing:not(:empty){color:#fff0b4;background:#9b2518;font-size:1.8rem;margin-top:.5rem;border-radius:.68rem;padding:.18rem .7rem}
+#missing:not(:empty):before{content:'遺失　'}
+#boundary{position:absolute;inset:0;border:solid #d02c1885;border-width:min(2.3vh,1.544vw) min(6.5vh,4.3624vw);box-shadow:inset 0 0 0 .28rem #fff2af88}
+#boundary.danger{border-color:#f52e18cc;box-shadow:inset 0 0 0 .42rem #ffebae,inset 0 0 5rem #cb271e99}
+#cursor.danger{color:#ff5538}
+#forceDelivery,#askHint{background:var(--sun);color:var(--ink);padding:.95rem 1.65rem;gap:.9rem;font-size:2.2rem;border:.32rem solid var(--ink);border-radius:1.65rem;box-shadow:0 .46rem 0 #112937}
+#forceDelivery{background:#ffdc43;min-height:42px;pointer-events:auto}
+#forceDelivery kbd,#askHint kbd{font:800 2.22rem Till;border:.22rem solid var(--ink);border-radius:.62rem;padding:0 .75rem;line-height:3rem}
+@media(pointer:coarse){#forceDelivery,#askHint{min-height:36px;min-width:48px;font-size:max(12px,2.85rem)}#forceDelivery kbd,#askHint kbd{display:none}}
 #guide,#minor{display:flex;align-items:center;justify-content:center;gap:.78rem}
 #guide{border-radius:1.75rem;background:#112937f7;color:#fff8e3;padding:1.49rem 2.49rem;box-shadow:0 .45rem .75rem #071a273a;font-size:2.43rem}
 #guide svg{color:var(--sun);width:3.04rem;height:3.04rem}
@@ -345,7 +351,7 @@ h2{margin:1.6rem 0 .2rem;font-size:5.1rem;line-height:1.4;font-weight:1000}
 @media (max-width:580px){#bestHits{top:8.1rem}#hitMeter{top:26%}}
 #note.thanks{top:30%;left:18%;transform:translateX(-50%) rotate(-4deg);font-size:2.1rem}
 </style>
-<link rel="modulepreload" href="./part-GMJGBRDU.js">
+<link rel="modulepreload" href="./part-6BER3SET.js">
 <link rel="modulepreload" href="./part-2JWYNGNC.js">
 <meta name="description" content="旺角超市五日試工。搵條碼、拆包裝、應付搞事客。手機請橫放。粵語對白含粗口。">
 <meta property="og:type" content="website">
@@ -360,7 +366,7 @@ h2{margin:1.6rem 0 .2rem;font-size:5.1rem;line-height:1.4;font-weight:1000}
 <body>
 <canvas id="store"></canvas>
 <div id="ui"><div id="boot" role="status"><b class="stripes"></b><span>收銀機啟動中…</span></div></div>
-<script type="module" src="./checkout-U2KRV5HH.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
+<script type="module" src="./checkout-YNWGMUZQ.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
 <!--
 three
 The MIT License

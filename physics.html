@@ -43,6 +43,7 @@ i{display:block;height:1.26em;width:1.66em;background:repeating-linear-gradient(
 #focus{background:#002536ed;color:white;white-space:nowrap;padding:.31rem .61rem;border-radius:.49rem;font-size:.83rem;transform:translate(-50%,-100%)}
 main{bottom:max(var(--edge),env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.64rem;left:0;width:100%}
 #hint{font-size:.93rem;background:#0a1c2df5;color:var(--paper);padding:.48rem .97rem;border-radius:.75rem;box-shadow:inset 0 0 0 .09rem #ffffff38;text-align:center}
+#hint.danger{background:#b12f22}
 nav{gap:.69rem}
 nav button{font-size:1.12rem;min-height:3.18rem;white-space:nowrap}
 nav button.specialTool{background:var(--ink);color:var(--paper)}
@@ -58,7 +59,9 @@ nav #power{min-width:7.3em}
  nav #closeTin{grid-row:1;grid-column:9/-1}
 }
 kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2rem .35rem;min-width:1.28rem;border-radius:.25rem;background:#142c3d1c}
-#closeTin,#fetch{background:#78ead4}
+#closeTin{background:#78ead4}
+#force{background:#b12f22;color:white}
+#force kbd{background:#ffffff30}
 #scan{font-size:1.13rem}
 @media (pointer:coarse){kbd{display:none}button,a{min-width:38px;min-height:37px}}
 @media (max-height:500px){:root{--edge:10px;font-size:12px}main{gap:.45rem}#hint{font-size:1rem;padding:.28rem .76rem}#bubble{top:17%}#feedback{font-size:1.03rem}nav button{min-height:3rem}#tools{gap:.42rem}#order{gap:.51rem}}
@@ -103,7 +106,7 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
 @media (max-width:580px){#bestHits{top:8.1rem}#hitMeter{top:26%}}
 #note.thanks{top:30%;left:18%;transform:translateX(-50%) rotate(-4deg);font-size:2.1rem}
 </style>
-<link rel="modulepreload" href="./part-GMJGBRDU.js">
+<link rel="modulepreload" href="./part-6BER3SET.js">
 <link rel="modulepreload" href="./part-2JWYNGNC.js">
 <meta name="description" content="拎貨、翻面、拆蓋、嘟條碼。收齊四件貨，試吓有幾易撞爛嘢！粵語對白含粗口。">
 <meta property="og:type" content="website">
@@ -132,7 +135,7 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
 <div id="focus" hidden></div>
 <div id="feedback" role="status" hidden></div>
 <main>
-  <button id="fetch" hidden>執返跌咗嘅貨</button>
+  <button id="force" hidden><span>強行交收</span><kbd>X</kbd></button>
   <button id="scan" hidden><i></i> 嘟條碼 <kbd>SPACE</kbd></button>
   <div id="hint"></div>
   <nav>
@@ -143,7 +146,7 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
   </nav>
 </main>
 <div id="boot"><b>BEEP! MART</b><span>收銀枱準備中…</span></div>
-<script type="module" src="./bench-OL2GBJKY.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
+<script type="module" src="./bench-C4HOUBXK.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
 <!--
 three
 The MIT License
