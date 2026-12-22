@@ -40,6 +40,13 @@ i{display:block;height:1.26em;width:1.66em;background:repeating-linear-gradient(
 #bubble small{display:block;color:var(--green);font-weight:900;font-size:.8rem}
 #feedback{left:50%;top:max(var(--edge),env(safe-area-inset-top));transform:translateX(-50%) rotate(-2deg);padding:.5rem 1.18rem;color:var(--paper);background:var(--green);font-size:1.13rem;white-space:nowrap}
 #feedback.bad{background:#cd3724}
+#discard,#aimThrow{position:absolute;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center}
+#discard{border:3px dashed #fff8d0;background:#a227213b;border-radius:1.4rem;box-shadow:0 0 0 2px #6d1e1a99}
+#discard span{background:#681b1a;color:white;font-size:1rem;padding:.28rem .66rem;border-radius:.55rem;white-space:nowrap}
+#discard.active{border-color:var(--gold);background:#f02c278c;box-shadow:0 0 1.5rem #ffda3aad}
+#discard.active span{background:var(--gold);color:var(--ink)}
+#aimThrow{width:2.4rem;height:2.4rem;border:.19rem solid var(--gold);border-radius:100%;box-shadow:0 0 0 .11rem #3d1b17,inset 0 0 0 .11rem #3d1b17}
+#aimThrow:after{content:'';width:.39rem;height:.39rem;background:white;border-radius:100%;box-shadow:0 0 0 .08rem var(--ink)}
 #focus{background:#002536ed;color:white;white-space:nowrap;padding:.31rem .61rem;border-radius:.49rem;font-size:.83rem;transform:translate(-50%,-100%)}
 main{bottom:max(var(--edge),env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.64rem;left:0;width:100%}
 #hint{font-size:.93rem;background:#0a1c2df5;color:var(--paper);padding:.48rem .97rem;border-radius:.75rem;box-shadow:inset 0 0 0 .09rem #ffffff38;text-align:center}
@@ -90,6 +97,9 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
 .hitMain{width:max-content;margin-left:auto;transform-origin:70% 58%;color:#fff7d3;font:400 italic 2.12em/.82 Pop,sans-serif;paint-order:stroke fill;-webkit-text-stroke:.2em #102636;text-shadow:.065em .082em 0 #14283a}
 .hitMain b{color:#ffdb3c;font:inherit;font-size:2.22em;letter-spacing:-.03em;-webkit-text-stroke:.115em #102636;margin-right:.035em}
 .chain .hitMain b{color:#ff9f32}
+#hitMeter:not(.finish)[data-impact=shock] .hitMain b{color:#73fbfa}
+#hitMeter:not(.finish)[data-impact=wet] .hitMain b{color:#c1eeff}
+#hitMeter:not(.finish)[data-impact=glove] .hitMain b{color:#ff9d91}
 .finish .hitMain b{color:#ff5327;-webkit-text-stroke:.09em #fff4cc}
 .hitDetail,#bestHits{background:#102636;border:.14em solid #fff7ce;border-radius:.56em;padding:.29em .68em}
 .hitDetail{margin-top:.51em}
@@ -106,7 +116,7 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
 @media (max-width:580px){#bestHits{top:8.1rem}#hitMeter{top:26%}}
 #note.thanks{top:30%;left:18%;transform:translateX(-50%) rotate(-4deg);font-size:2.1rem}
 </style>
-<link rel="modulepreload" href="./part-6BER3SET.js">
+<link rel="modulepreload" href="./part-FLWHBPKG.js">
 <link rel="modulepreload" href="./part-2JWYNGNC.js">
 <meta name="description" content="拎貨、翻面、拆蓋、嘟條碼。收齊四件貨，試吓有幾易撞爛嘢！粵語對白含粗口。">
 <meta property="og:type" content="website">
@@ -132,6 +142,8 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
   </div>
 </header>
 <div id="bubble" hidden><small>打工仔阿勤</small><span></span></div>
+<div id="discard" hidden><span>棄置區</span></div>
+<div id="aimThrow" hidden></div>
 <div id="focus" hidden></div>
 <div id="feedback" role="status" hidden></div>
 <main>
@@ -146,7 +158,7 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
   </nav>
 </main>
 <div id="boot"><b>BEEP! MART</b><span>收銀枱準備中…</span></div>
-<script type="module" src="./bench-C4HOUBXK.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
+<script type="module" src="./bench-5ET4NA6H.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
 <!--
 three
 The MIT License
