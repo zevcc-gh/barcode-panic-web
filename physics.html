@@ -44,7 +44,19 @@ i{display:block;height:1.26em;width:1.66em;background:repeating-linear-gradient(
 main{bottom:max(var(--edge),env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.64rem;left:0;width:100%}
 #hint{font-size:.93rem;background:#0a1c2df5;color:var(--paper);padding:.48rem .97rem;border-radius:.75rem;box-shadow:inset 0 0 0 .09rem #ffffff38;text-align:center}
 nav{gap:.69rem}
-nav button{font-size:1.12rem;min-height:3.18rem}
+nav button{font-size:1.12rem;min-height:3.18rem;white-space:nowrap}
+nav button.specialTool{background:var(--ink);color:var(--paper)}
+nav .specialTool kbd{background:#ffffff21}
+nav #power{min-width:7.3em}
+@media (max-width:1100px),(max-aspect-ratio:3/2){nav button{padding:0 .65rem}nav kbd{display:none}}
+@media (max-width:830px),(max-aspect-ratio:6/5){nav{gap:.4rem}nav button{font-size:1rem;padding:0 .48rem;gap:.28rem}}
+@media (max-width:565px){
+ nav{display:grid;grid-template-columns:repeat(12,1fr);width:min(97vw,32rem)}
+ nav button{grid-column:span 4;min-width:0}
+ nav #power{min-width:0}
+ nav:has(#closeTin:not([hidden])) :is(#bat,#power,#glove,#shock){grid-column:span 3;padding:0 .23rem}
+ nav #closeTin{grid-row:1;grid-column:9/-1}
+}
 kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2rem .35rem;min-width:1.28rem;border-radius:.25rem;background:#142c3d1c}
 #closeTin,#fetch{background:#78ead4}
 #scan{font-size:1.13rem}
@@ -60,8 +72,16 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
 #power[aria-pressed=true] .switch{background:#ffde27;color:#d62e20;transform:translateY(.12em)}
 #power:disabled{background:#425564;cursor:default}
 #power:disabled .switch{background:#708b93;box-shadow:none}
-#hud #power{position:absolute;bottom:13.1rem;right:3.7rem;min-height:7rem;border:.34rem solid var(--paper);border-radius:1.88rem;padding:.95rem 1.35rem .95rem 2rem;box-shadow:0 .52rem #071629;font-size:2.37rem;gap:.84rem}
-#hud #power kbd{font:800 2.25rem Till;padding:.2rem .83rem;border-radius:.68rem;border:.2rem solid #fff8e488}
+#toolRack #power{background:#243949}
+#toolRack #power[aria-pressed=true]{background:#c32c21;box-shadow:0 .27em #741e11,0 0 .85em #ff7639}
+#toolRack #power:disabled{background:#425564}
+#glove{--tool-color:#ffc7b6;--tool-active:#bc291e;--tool-meter:#fff689}
+#shock{--tool-color:#67f8ff;--tool-active:#016775;--tool-meter:#7affff}
+.specialTool{position:relative;overflow:hidden;white-space:nowrap}
+.specialTool svg{color:var(--tool-color);width:1.68em;height:1.68em;flex-shrink:0}
+#toolRack .specialTool[aria-pressed=true],nav .specialTool[aria-pressed=true]{color:#fff;background:var(--tool-active);border-color:var(--tool-color);box-shadow:0 .22em #071629,inset 0 .12em #ffffff3d}
+#toolRack .specialTool[aria-pressed=true] kbd{color:white}
+.recharge{position:absolute;left:0;bottom:0;width:100%;height:.25em;background:var(--tool-meter);transform-origin:left;box-shadow:0 -.07em #1114}
 #hitMeter,#bestHits{position:absolute;right:max(3vw,env(safe-area-inset-right));pointer-events:none;z-index:4;font-weight:900;color:#fffce5}
 #hitMeter{top:21%;right:max(3vw,2.25em,env(safe-area-inset-right));font-size:clamp(12px,2vmin,24px);transform:rotate(-4deg);text-align:right;filter:drop-shadow(.08em .15em #0b1b30);transform-origin:72% 50%}
 .hitMain{width:max-content;margin-left:auto;transform-origin:70% 58%;color:#fff7d3;font:400 italic 2.12em/.82 Pop,sans-serif;paint-order:stroke fill;-webkit-text-stroke:.2em #102636;text-shadow:.065em .082em 0 #14283a}
@@ -77,10 +97,13 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
 #bestHits{top:calc(max(var(--edge),env(safe-area-inset-top)) + 3.9rem);font-size:.86rem}
 @media (orientation:portrait){.hitMain{transform-origin:right center}}
 @media (max-height:500px){#hitMeter{top:24%;font-size:10px}}
-@media (max-width:580px){#bench ~ main #power kbd,#bench ~ main #power svg{display:none}#bench ~ main #power .switch{width:.72em;height:.72em}#bench ~ main nav{gap:.31rem}#bench ~ main nav button{font-size:1rem;padding:0 .55rem}#bench ~ main nav #power{padding-left:.8rem}#bestHits{top:8.1rem}#hitMeter{top:26%}}
+@media (max-width:375px){
+ #bench ~ main nav:has(#closeTin:not([hidden])) #power .switch{display:none}
+}
+@media (max-width:580px){#bestHits{top:8.1rem}#hitMeter{top:26%}}
 #note.thanks{top:30%;left:18%;transform:translateX(-50%) rotate(-4deg);font-size:2.1rem}
 </style>
-<link rel="modulepreload" href="./part-6KOGZYAO.js">
+<link rel="modulepreload" href="./part-GMJGBRDU.js">
 <link rel="modulepreload" href="./part-2JWYNGNC.js">
 <meta name="description" content="拎貨、翻面、拆蓋、嘟條碼。收齊四件貨，試吓有幾易撞爛嘢！粵語對白含粗口。">
 <meta property="og:type" content="website">
@@ -120,7 +143,7 @@ kbd{font:800 .94rem/1 Till;display:inline-grid;place-content:center;padding:.2re
   </nav>
 </main>
 <div id="boot"><b>BEEP! MART</b><span>收銀枱準備中…</span></div>
-<script type="module" src="./bench-4VBPMJ7G.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
+<script type="module" src="./bench-OL2GBJKY.js" onerror="document.getElementById('boot').textContent='載入唔到遊戲，請重新整理網頁。'"></script>
 <!--
 three
 The MIT License
